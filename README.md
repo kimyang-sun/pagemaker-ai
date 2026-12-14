@@ -1,6 +1,6 @@
-# React + TypeScript + Vite 템플릿
+# PageMaker-AI
 
-새 프론트 프로젝트를 시작할 때 이 저장소를 복제해서 쓰는 기본 세팅이다. React, TypeScript, Vite, Tailwind CSS, 라우팅, 상태 관리, 테스트, Feature-Sliced Design(FSD) 폴더가 이미 연결되어 있다.
+단일 디자인 페이지(메인, DE, 특화페이지 등) 에 대한 AI 활용 툴
 
 ## 스택
 
@@ -19,41 +19,11 @@
 
 Node.js는 **20.19 이상**, 또는 **22.12 이상**이 필요하다. Vite 8 요구 사항이다.
 
-## 새 프로젝트로 시작하기
-
-GitHub에 빈 저장소를 먼저 만든다. README나 `.gitignore`를 자동으로 넣지 않는다. 이 템플릿 파일을 그대로 올리기 위해서다.
+## 실행
 
 ```bash
-git clone https://github.com/kimyang-sun/react-ts-vite-template.git my-project
-cd my-project
-git remote set-url origin https://github.com/<계정>/<새-저장소>.git
-git remote -v
-git push -u origin main
-```
-
-`git remote -v`에서 fetch와 push가 새 저장소 주소인지 확인한 뒤 push한다. 템플릿 커밋 히스토리는 그대로 따라간다.
-
-템플릿 히스토리 없이 첫 커밋부터 시작하려면 clone 직후 `.git`을 지우고 다시 초기화한다.
-
-```bash
-Remove-Item -Recurse -Force .git
-git init -b main
-git add .
-git commit -m "chore: 템플릿에서 프로젝트 시작"
-git remote add origin https://github.com/<계정>/<새-저장소>.git
-git push -u origin main
-```
-
-그다음 프로젝트 이름과 화면 제목을 바꾼다. 지금은 `pagemaker-ai`로 남아 있다.
-
-- `package.json`의 `name`
-- `index.html`의 `<title>`
-- `src/pages/HomePage.tsx`의 제목
-- `src/pages/HomePage.test.tsx`의 기대 제목
-
-의존성을 설치하고 개발 서버를 켠다.
-
-```bash
+git clone https://github.com/kimyang-sun/pagemaker-ai.git
+cd pagemaker-ai
 pnpm install
 pnpm dev
 ```
@@ -105,6 +75,46 @@ public/
 `widgets`, `features`, `shared/ui`는 자리만 잡혀 있다. 기능이 생기면 슬라이스 폴더를 만든다. 예: `src/features/auth`, `src/widgets/header`.
 
 비즈니스 엔티티 레이어가 필요하면 `features`와 `shared` 사이에 `src/entities`를 추가한다.
+
+## 커밋 컨벤션
+
+[Conventional Commits](https://www.conventionalcommits.org/)를 따른다. 메시지 형식은 아래와 같다.
+
+```
+<type>: <subject>
+
+<body>
+```
+
+`type`은 필수이고 소문자로 쓴다. `subject`는 무엇을 바꿨는지 한 줄로 적고, 마침표를 붙이지 않는다. 콜론 앞에 공백을 두지 않는다. `docs: 실행 방법 정리`처럼 콜론 뒤에만 한 칸 띄운다.
+
+본문은 `subject`와 한 줄을 띄운 뒤, 왜 바꿨는지를 적는다. 한 커밋에는 한 가지 변경만 담는다.
+
+| 타입 | 설명 |
+| --- | --- |
+| feat | 새로운 기능 추가 |
+| fix | 버그 수정 |
+| docs | 문서만 수정. 동작하는 코드는 바꾸지 않는다 |
+| style | 포맷, 세미콜론, 공백처럼 동작이 바뀌지 않는 스타일 변경 |
+| refactor | 동작은 그대로 두고 코드 구조만 정리 |
+| perf | 기능은 그대로 두고 성능만 개선 |
+| test | 테스트 추가 또는 수정 |
+| build | 빌드 설정, 패키지 매니저, 의존성 변경 |
+| ci | CI 워크플로와 자동화 설정 |
+| chore | 위에 들어가지 않는 자잘한 작업 |
+| revert | 이전 커밋을 되돌림 |
+
+`build`와 `ci`는 빌드·패키지·자동화만 따로 구분하려고 `chore`에서 나눴다. `perf`는 기능 추가도 구조 정리도 아닌 성능 개선용이다.
+
+```
+feat: 소개 페이지 추가
+fix: 카운트가 두 번 증가하던 문제 수정
+docs: 실행 방법 정리
+refactor: 색 토큰을 variables.css로 이동
+test: HomePage 제목 렌더 확인
+build: Vitest를 4에서 5로 올림
+chore: ESLint 무시 경로 정리
+```
 
 ## 경로 별칭
 
