@@ -4,18 +4,19 @@
 
 ## 스택
 
-| 영역 | 사용 |
-| --- | --- |
-| UI | React 19 |
-| 언어 | TypeScript |
-| 번들러 | Vite 8 (`@vitejs/plugin-react`) |
-| 스타일 | Tailwind CSS 4 (`@tailwindcss/vite`) |
-| 라우팅 | React Router 7 (`createBrowserRouter`) |
-| 상태 | Zustand 5 (`buildStore` 헬퍼) |
-| 테스트 | Vitest 5, Testing Library, jsdom |
-| 린트 | ESLint 10, typescript-eslint, react-hooks, react-refresh |
-| 패키지 매니저 | pnpm |
-| 폰트 | Pretendard GOV (가변 폰트) |
+| 영역          | 사용                                                     |
+| ------------- | -------------------------------------------------------- |
+| UI            | React 19                                                 |
+| 언어          | TypeScript                                               |
+| 번들러        | Vite 8 (`@vitejs/plugin-react`)                          |
+| 스타일        | Tailwind CSS 4 (`@tailwindcss/vite`)                     |
+| 라우팅        | React Router 7 (`createBrowserRouter`)                   |
+| 상태          | Zustand 5 (`buildStore` 헬퍼)                            |
+| 테스트        | Vitest 5, Testing Library, jsdom                         |
+| 린트          | ESLint 10, typescript-eslint, react-hooks, react-refresh |
+| 포맷          | Prettier 3 (`eslint-config-prettier`)                    |
+| 패키지 매니저 | pnpm                                                     |
+| 폰트          | Pretendard GOV (가변 폰트)                               |
 
 Node.js는 **20.19 이상**, 또는 **22.12 이상**이 필요합니다. Vite 8 요구 사항입니다.
 
@@ -32,14 +33,16 @@ pnpm dev
 
 ## 스크립트
 
-| 명령 | 하는 일 |
-| --- | --- |
-| `pnpm dev` | 개발 서버를 실행합니다 |
-| `pnpm build` | `tsc -b`로 타입 검사 후 프로덕션 빌드합니다. 결과는 `dist`입니다 |
-| `pnpm preview` | 빌드 결과를 로컬에서 확인합니다 |
-| `pnpm lint` | ESLint를 실행합니다 |
-| `pnpm test` | Vitest 워치 모드로 실행합니다 |
-| `pnpm test:run` | 테스트를 한 번 실행합니다 |
+| 명령                | 하는 일                                                          |
+| ------------------- | ---------------------------------------------------------------- |
+| `pnpm dev`          | 개발 서버를 실행합니다                                           |
+| `pnpm build`        | `tsc -b`로 타입 검사 후 프로덕션 빌드합니다. 결과는 `dist`입니다 |
+| `pnpm preview`      | 빌드 결과를 로컬에서 확인합니다                                  |
+| `pnpm lint`         | ESLint를 실행합니다                                              |
+| `pnpm format`       | Prettier로 저장소를 포맷합니다                                   |
+| `pnpm format:check` | 포맷이 어긋난 파일이 있는지 확인합니다                           |
+| `pnpm test`         | Vitest 워치 모드로 실행합니다                                    |
+| `pnpm test:run`     | 테스트를 한 번 실행합니다                                        |
 
 ## 폴더 구조
 
@@ -90,19 +93,19 @@ public/
 
 본문은 `subject`와 한 줄을 띄운 뒤, 왜 바꿨는지를 적습니다. 한 커밋에는 한 가지 변경만 담습니다.
 
-| 타입 | 설명 |
-| --- | --- |
-| feat | 새로운 기능 추가 |
-| fix | 버그 수정 |
-| docs | 문서만 수정합니다. 동작하는 코드는 바꾸지 않습니다 |
-| style | 포맷, 세미콜론, 공백처럼 동작이 바뀌지 않는 스타일 변경 |
-| refactor | 동작은 그대로 두고 코드 구조만 정리 |
-| perf | 기능은 그대로 두고 성능만 개선 |
-| test | 테스트 추가 또는 수정 |
-| build | 빌드 설정, 패키지 매니저, 의존성 변경 |
-| ci | CI 워크플로와 자동화 설정 |
-| chore | 위에 들어가지 않는 자잘한 작업 |
-| revert | 이전 커밋을 되돌림 |
+| 타입     | 설명                                                    |
+| -------- | ------------------------------------------------------- |
+| feat     | 새로운 기능 추가                                        |
+| fix      | 버그 수정                                               |
+| docs     | 문서만 수정합니다. 동작하는 코드는 바꾸지 않습니다      |
+| style    | 포맷, 세미콜론, 공백처럼 동작이 바뀌지 않는 스타일 변경 |
+| refactor | 동작은 그대로 두고 코드 구조만 정리                     |
+| perf     | 기능은 그대로 두고 성능만 개선                          |
+| test     | 테스트 추가 또는 수정                                   |
+| build    | 빌드 설정, 패키지 매니저, 의존성 변경                   |
+| ci       | CI 워크플로와 자동화 설정                               |
+| chore    | 위에 들어가지 않는 자잘한 작업                          |
+| revert   | 이전 커밋을 되돌림                                      |
 
 `build`와 `ci`는 빌드·패키지·자동화만 따로 구분하려고 `chore`에서 나눴습니다. `perf`는 기능 추가도 구조 정리도 아닌 성능 개선용입니다.
 
@@ -121,9 +124,9 @@ chore: ESLint 무시 경로 정리
 `@`는 `src`를 가리킵니다. Vite(`vite.config.ts`)와 TypeScript(`tsconfig.app.json`) 양쪽에 설정되어 있습니다.
 
 ```ts
-import App from '@/app/App'
-import { PATHS } from '@/app/router/path-config'
-import { buildStore } from '@/shared/lib/build-store'
+import App from '@/app/App';
+import { PATHS } from '@/app/router/path-config';
+import { buildStore } from '@/shared/lib/build-store';
 ```
 
 ## 라우트 추가
@@ -138,14 +141,14 @@ import { buildStore } from '@/shared/lib/build-store'
 export const PATHS = {
   HOME: '/',
   ABOUT: '/about',
-} as const
+} as const;
 ```
 
 ```tsx
 children: [
   { index: true, element: <HomePage /> },
   { path: PATHS.ABOUT, element: <AboutPage /> },
-]
+];
 ```
 
 공통 헤더나 셸은 `AppLayout`에 둡니다. 페이지 본문은 `Outlet` 자리에 그려집니다.
@@ -168,12 +171,12 @@ Tailwind CSS 4를 씁니다. `tailwind.config` 파일은 없고, Vite 플러그�
 기능에 묶인 스토어는 해당 슬라이스에 두고, 앱 전역에서만 쓰는 스토어는 `shared/lib`에 둡니다.
 
 ```ts
-import { buildStore } from '@/shared/lib/build-store'
+import { buildStore } from '@/shared/lib/build-store';
 
 type CounterState = {
-  count: number
-  increment: () => void
-}
+  count: number;
+  increment: () => void;
+};
 
 export const useCounterStore = buildStore<CounterState>({
   name: 'counter',
@@ -181,7 +184,7 @@ export const useCounterStore = buildStore<CounterState>({
     count: 0,
     increment: () => set((state) => ({ count: state.count + 1 })),
   }),
-})
+});
 ```
 
 ## 테스트
@@ -203,3 +206,5 @@ Vite 규칙대로 클라이언트에 노출할 값은 `VITE_` 접두사를 붙�
 `pnpm build`는 타입 검사(`tsc -b`)가 통과한 뒤에 Vite 빌드를 실행합니다. `tsconfig.json`이 `tsconfig.app.json`(앱 소스)과 `tsconfig.node.json`(Vite 설정)을 참조합니다.
 
 ESLint 대상은 `**/*.{ts,tsx}`입니다. `dist`는 제외됩니다. 테스트 파일에는 Vitest 전역이 린트 환경으로 열려 있습니다.
+
+포맷은 Prettier가 담당합니다. 세미콜론, 작은따옴표, 후행 쉼표(`all`)를 쓰고, 한 줄은 100자까지 허용합니다. ESLint의 포맷 규칙은 `eslint-config-prettier`가 끄므로, 스타일 충돌은 Prettier 쪽으로 맞춥니다. 저장 시 포맷은 `.vscode/settings.json`에 켜져 있고, 권장 확장은 `.vscode/extensions.json`에 있습니다.
